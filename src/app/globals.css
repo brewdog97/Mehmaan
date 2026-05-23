@@ -1,26 +1,165 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-newsreader);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Mehmaan custom colors */
+  --color-m-bg: var(--m-bg);
+  --color-m-bg-elev: var(--m-bg-elev);
+  --color-m-bg-sunk: var(--m-bg-sunk);
+  --color-m-ink: var(--m-ink);
+  --color-m-ink-2: var(--m-ink-2);
+  --color-m-ink-3: var(--m-ink-3);
+  --color-m-ink-4: var(--m-ink-4);
+  --color-m-line: var(--m-line);
+  --color-m-line-2: var(--m-line-2);
+  --color-m-accent: var(--m-accent);
+  --color-m-accent-ink: var(--m-accent-ink);
+  --color-m-accent-soft: var(--m-accent-soft);
+  --color-m-deep: var(--m-deep);
+  --color-m-mehndi: var(--m-mehndi);
+  --color-m-mehndi-soft: var(--m-mehndi-soft);
+  --color-m-nikkah: var(--m-nikkah);
+  --color-m-nikkah-soft: var(--m-nikkah-soft);
+  --color-m-valima: var(--m-valima);
+  --color-m-valima-soft: var(--m-valima-soft);
+  --color-m-ok: var(--m-ok);
+  --color-m-warn: var(--m-warn);
+  --color-m-bad: var(--m-bad);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Cream & Gold palette */
+:root {
+  /* Mehmaan design tokens */
+  --m-bg: oklch(0.972 0.012 85);
+  --m-bg-elev: oklch(0.985 0.008 85);
+  --m-bg-sunk: oklch(0.948 0.014 82);
+  --m-ink: oklch(0.22 0.015 55);
+  --m-ink-2: oklch(0.42 0.018 55);
+  --m-ink-3: oklch(0.58 0.020 55);
+  --m-ink-4: oklch(0.74 0.018 55);
+  --m-line: oklch(0.88 0.015 75);
+  --m-line-2: oklch(0.92 0.012 75);
+  --m-accent: oklch(0.72 0.135 70);
+  --m-accent-ink: oklch(0.32 0.090 55);
+  --m-accent-soft: oklch(0.94 0.045 75);
+  --m-deep: oklch(0.38 0.090 25);
+  --m-mehndi: oklch(0.55 0.110 130);
+  --m-mehndi-soft: oklch(0.93 0.030 130);
+  --m-nikkah: oklch(0.42 0.080 250);
+  --m-nikkah-soft: oklch(0.93 0.022 250);
+  --m-valima: oklch(0.62 0.140 45);
+  --m-valima-soft: oklch(0.94 0.035 45);
+  --m-ok: oklch(0.58 0.110 150);
+  --m-warn: oklch(0.65 0.130 65);
+  --m-bad: oklch(0.55 0.150 28);
+
+  /* shadcn mappings to Mehmaan tokens */
+  --background: oklch(0.972 0.012 85);
+  --foreground: oklch(0.22 0.015 55);
+  --card: oklch(0.985 0.008 85);
+  --card-foreground: oklch(0.22 0.015 55);
+  --popover: oklch(0.985 0.008 85);
+  --popover-foreground: oklch(0.22 0.015 55);
+  --primary: oklch(0.22 0.015 55);
+  --primary-foreground: oklch(0.985 0.008 85);
+  --secondary: oklch(0.948 0.014 82);
+  --secondary-foreground: oklch(0.22 0.015 55);
+  --muted: oklch(0.948 0.014 82);
+  --muted-foreground: oklch(0.58 0.020 55);
+  --accent: oklch(0.94 0.045 75);
+  --accent-foreground: oklch(0.32 0.090 55);
+  --destructive: oklch(0.55 0.150 28);
+  --border: oklch(0.88 0.015 75);
+  --input: oklch(0.88 0.015 75);
+  --ring: oklch(0.72 0.135 70);
+
+  --radius: 0.5rem;
+
+  --sidebar: oklch(0.985 0.008 85);
+  --sidebar-foreground: oklch(0.22 0.015 55);
+  --sidebar-primary: oklch(0.22 0.015 55);
+  --sidebar-primary-foreground: oklch(0.985 0.008 85);
+  --sidebar-accent: oklch(0.94 0.045 75);
+  --sidebar-accent-foreground: oklch(0.32 0.090 55);
+  --sidebar-border: oklch(0.88 0.015 75);
+  --sidebar-ring: oklch(0.72 0.135 70);
+
+  /* Shadows */
+  --shadow-1: 0 1px 0 rgba(60,40,20,0.04), 0 1px 3px rgba(60,40,20,0.04);
+  --shadow-2: 0 1px 0 rgba(60,40,20,0.05), 0 8px 24px -8px rgba(60,40,20,0.12);
+  --shadow-3: 0 2px 4px rgba(60,40,20,0.06), 0 24px 60px -16px rgba(60,40,20,0.20);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-m-bg text-m-ink;
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+  }
+  html {
+    @apply antialiased;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Utility classes for Mehmaan */
+.font-display {
+  font-family: var(--font-newsreader), Georgia, serif;
+}
+.font-mono-nums {
+  font-family: var(--font-geist-mono), monospace;
+  font-variant-numeric: tabular-nums;
+}
+.eyebrow {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: oklch(0.58 0.020 55);
 }
